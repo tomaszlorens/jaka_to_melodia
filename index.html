@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#130711">
+  <meta name="description" content="Imprezowa gra muzyczna. Rozpoznaj utwory Skolima po krótkich fragmentach.">
+  <title>Jaka to melodia? · Skolim Edition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="pink-glow glow-a"></div><div class="pink-glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Skolim Edition">
+      <span class="palm-mark">🌴</span>
+      <span class="brand-word"><strong>SKOLIM</strong><small>JAKA TO MELODIA?</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="button button-glass" id="manage-tracks-btn" type="button">♫ Baza utworów</button>
+      <button class="icon-button" id="fullscreen-btn" type="button" aria-label="Pełny ekran">⛶</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="screen" id="setup-screen">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse-dot"></span> KRÓL LATINO · EDYCJA IMPREZOWA</div>
+        <h1>JAKA TO MELODIA?<br><span>SKOLIM EDITION</span></h1>
+        <p>Rozpoznaj hit po 3 sekundach. Nie znasz? Odkrywaj kolejne fragmenty i walcz o punkty.</p>
+        <div class="hero-flair"><span>♥</span><span>🌴</span><span>♥</span></div>
+      </div>
+
+      <div class="setup-grid">
+        <section class="panel setup-main">
+          <div class="panel-heading"><div><span class="kicker">01 / PRZYGOTOWANIE</span><h2>Ustaw rozgrywkę</h2></div><span class="pink-chip">LET'S PLAY</span></div>
+          <div class="field-label">Wybierz tryb gry</div>
+          <div class="mode-grid" id="mode-options">
+            <button type="button" class="mode-card selected" data-mode="classic"><span class="mode-icon">♟</span><strong>Klasyczny</strong><small>Gracze odpowiadają po kolei</small></button>
+            <button type="button" class="mode-card" data-mode="teams"><span class="mode-icon">⚑</span><strong>Drużynowy</strong><small>Od 2 do 4 drużyn</small></button>
+            <button type="button" class="mode-card" data-mode="fastest"><span class="mode-icon">⚡</span><strong>Kto pierwszy?</strong><small>Prowadzący wybiera odpowiadającego</small></button>
+          </div>
+          <div class="form-grid">
+            <label class="field field-wide"><span id="participants-label">Gracze</span><input id="participants-input" value="Gracz 1, Gracz 2" autocomplete="off"><small id="participants-help">Wpisz nazwy oddzielone przecinkami.</small></label>
+            <label class="field"><span>Liczba rund</span><input id="round-count" type="number" min="1" max="30" value="10"></label>
+            <label class="field"><span>Poziom trudności</span><select id="difficulty"><option value="all">Wszystkie utwory</option><option value="easy">Łatwe</option><option value="medium">Średnie</option><option value="hard">Trudne</option></select></label>
+          </div>
+          <div class="option-list">
+            <label class="toggle-row"><span><strong>Bez powtarzania utworów</strong><small>Każda piosenka maksymalnie raz w jednej grze.</small></span><input id="no-repeat" type="checkbox" checked><i></i></label>
+            <label class="toggle-row"><span><strong>Możliwość ponownego odsłuchania</strong><small>Powtórka nie zmienia etapu ani punktów.</small></span><input id="allow-replay" type="checkbox" checked><i></i></label>
+          </div>
+          <button class="button button-primary button-large button-full" id="start-game-btn" type="button">ROZPOCZNIJ GRĘ <span>♥</span></button>
+          <p class="fine-print">Wymagane połączenie z internetem. Filmy są odtwarzane przez oficjalny YouTube IFrame Player API.</p>
+        </section>
+
+        <aside class="setup-side">
+          <section class="panel score-guide">
+            <span class="kicker">ZASADY SĄ PROSTE</span><h3>Im szybciej zgadniesz,<br>tym więcej punktów.</h3>
+            <div class="stage-guide">
+              <div><span>03 SEK</span><b>5 PKT</b><i style="--w:100%"></i></div>
+              <div><span>05 SEK</span><b>4 PKT</b><i style="--w:82%"></i></div>
+              <div><span>07 SEK</span><b>3 PKT</b><i style="--w:65%"></i></div>
+              <div><span>09 SEK</span><b>2 PKT</b><i style="--w:48%"></i></div>
+              <div><span>11-15 SEK</span><b>1 PKT</b><i style="--w:30%"></i></div>
+            </div>
+            <div class="guide-note"><span>♥</span> Zaczynasz od 3 sekund. Każde DŁUŻEJ! dodaje kolejne 2 sekundy tej samej piosenki.</div>
+          </section>
+          <section class="panel library-summary">
+            <div class="library-icon">♫</div><div><strong id="track-count">9 utworów</strong><small>w katalogu startowym</small></div>
+            <button class="text-button" id="open-library-link" type="button">Edytuj →</button>
+          </section>
+          <div class="youtube-note"><span class="youtube-mark">▶</span><span><strong>Muzyka z YouTube</strong><small>Utwory są osadzane bez pobierania ani wyodrębniania plików audio.</small></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="game-screen">
+      <div class="game-topline"><div><span class="kicker">SKOLIM EDITION / ROZGRYWKA</span><h2 id="round-title">RUNDA 01 <span>/ 10</span></h2></div><div class="game-top-actions"><span class="turn-pill" id="turn-label">Teraz: Gracz 1</span><button class="button button-glass" id="back-to-setup-btn" type="button">Zakończ grę</button></div></div>
+      <div class="game-layout">
+        <section class="panel game-panel">
+          <div class="mystery-header"><div><span class="kicker">TAJEMNICZY UTWÓR</span><h3>Co to za piosenka?</h3></div><span class="round-number" id="round-number">01</span></div>
+          <div class="music-stage">
+            <div class="record-wrap" id="disc-wrap"><div class="record"><div class="record-label">SK</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="music-status"><strong id="playback-status">Utwór gotowy do odsłuchu</strong><span id="playback-substatus">Najpierw posłuchaj 3 sekund.</span></div>
+          </div>
+          <div class="discovery-card">
+            <div class="discovery-top"><span>ODKRYTY FRAGMENT</span><strong id="discovery-time">0 / 15 SEK</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="stage-stats"><div><small>AKTUALNY ETAP</small><strong id="stage-number">Etap 1 / 7</strong></div><div><small>MOŻLIWE PUNKTY</small><strong class="points-value" id="stage-points">5 pkt</strong></div><div><small>MAKS. DŁUGOŚĆ</small><strong>15 sek</strong></div></div>
+          </div>
+          <div class="game-controls">
+            <button class="button button-primary" id="play-fragment-btn" type="button" disabled>▶ ODTWÓRZ 3 SEKUNDY</button>
+            <button class="button button-extend" id="extend-btn" type="button" disabled>+ DŁUŻEJ! <small>+2 SEKUNDY</small></button>
+            <button class="button button-secondary" id="replay-btn" type="button" disabled>↻ POWTÓRZ</button>
+            <button class="button button-secondary" id="stop-btn" type="button" disabled>■ STOP</button>
+          </div>
+          <div class="answer-area" id="answer-area">
+            <div class="answer-heading"><span class="kicker">TWOJA ODPOWIEDŹ</span><span>Wpisz tytuł lub zatwierdź odpowiedź gracza.</span></div>
+            <div class="answer-fields"><select id="answer-participant" aria-label="Kto odpowiada"></select><input id="guess-input" type="text" placeholder="Jaki to utwór?" autocomplete="off"></div>
+            <div class="answer-actions"><button class="button button-correct" id="correct-btn" type="button" disabled>✓ DOBRA ODPOWIEDŹ</button><button class="button button-wrong" id="wrong-btn" type="button" disabled>✕ BŁĘDNA ODPOWIEDŹ</button><button class="button button-glass" id="reveal-btn" type="button" disabled>Pokaż odpowiedź</button></div>
+          </div>
+          <div class="revealed-answer hidden" id="revealed-answer"><span class="kicker">POPRAWNA ODPOWIEDŹ</span><h3 id="revealed-track-title">Tytuł utworu</h3><p id="revealed-track-artist">Skolim</p><a id="open-youtube-link" href="#" target="_blank" rel="noopener noreferrer">Otwórz utwór w YouTube ↗</a><button class="button button-primary" id="play-full-btn" type="button">▶ ODTWÓRZ CAŁY UTWÓR</button></div>
+          <div class="round-footer"><p id="game-message" role="status">Gotowi? Zacznij odsłuch!</p><div class="footer-actions"><button class="button button-glass" id="skip-btn" type="button">Pomiń utwór ↷</button><button class="button button-primary" id="next-round-btn" type="button" disabled>Następna runda →</button></div></div>
+        </section>
+        <aside class="game-aside">
+          <section class="panel youtube-panel"><div class="aside-heading"><span class="kicker">ODTWARZACZ</span><span class="youtube-live"><i></i> YOUTUBE</span></div><div class="youtube-player-frame"><div id="yt-player"></div></div><p class="youtube-caption">Osadzony film jest odtwarzany bezpośrednio z YouTube. Dostępność zależy od ustawień właściciela materiału.</p></section>
+          <section class="panel scoreboard"><div class="aside-heading"><div><span class="kicker">WYNIKI</span><h3>Ranking</h3></div><span class="score-icon">✦</span></div><div id="scoreboard-list" class="scoreboard-list"></div></section>
+          <section class="panel rules-mini"><div class="rules-mini-head"><span>♥</span><strong>Zasady punktacji</strong></div><p id="rules-mini-text">Odpowiedź po 3 sekundach = 5 pkt. Każde wydłużenie zmniejsza pulę punktów.</p></section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel game-over hidden" id="game-over-screen"><div class="winner-star">✦</div><span class="kicker">KONIEC GRY</span><h2 id="winner-title">Mamy zwycięzcę!</h2><p id="winner-subtitle">Gratulacje!</p><div id="final-ranking" class="final-ranking"></div><button class="button button-primary button-large" id="new-game-btn" type="button">ZAGRAJ PONOWNIE ♥</button></section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title">
+    <section class="modal"><div class="modal-header"><div><span class="kicker">KATALOG / USTAWIENIA</span><h2 id="library-title">Baza utworów</h2></div><button class="icon-button" id="close-library-btn" type="button" aria-label="Zamknij">×</button></div>
+      <p class="modal-copy">Dodawaj teledyski, zmieniaj moment startu fragmentu i zarządzaj katalogiem. Wklej link YouTube lub samo ID filmu.</p>
+      <div class="library-toolbar"><span id="library-count">9 pozycji</span><div><button class="button button-glass" id="import-btn" type="button">Import JSON</button><button class="button button-glass" id="export-btn" type="button">Eksport JSON ↓</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="track-list" id="track-list"></div>
+      <form class="track-editor" id="track-form"><div class="editor-heading"><strong id="editor-title">Dodaj utwór</strong><button class="text-button hidden" id="cancel-edit-btn" type="button">Anuluj edycję</button></div><input id="track-id" type="hidden">
+        <div class="form-grid">
+          <label class="field"><span>Tytuł utworu</span><input id="track-title" required placeholder="Np. Temperatura"></label>
+          <label class="field"><span>Wykonawca</span><input id="track-artist" value="Skolim"></label>
+          <label class="field field-wide"><span>Link YouTube lub Video ID</span><input id="track-youtube" placeholder="https://youtube.com/watch?v=..."></label>
+          <label class="field"><span>Początek fragmentu (sekundy)</span><input id="track-start" type="number" min="0" max="3600" value="0"></label>
+          <label class="field"><span>Poziom trudności</span><select id="track-difficulty"><option value="easy">Łatwy</option><option value="medium" selected>Średni</option><option value="hard">Trudny</option></select></label>
+        </div><div class="editor-actions"><button class="button button-primary" type="submit">Zapisz utwór</button><span id="editor-message" role="status"></span></div>
+      </form><p class="modal-footnote">Zmiany zapisują się w tej przeglądarce. Wyeksportuj JSON, aby przenieść bazę na inne urządzenie.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
