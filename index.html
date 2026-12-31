@@ -13,7 +13,7 @@
   <div class="pink-glow glow-a"></div><div class="pink-glow glow-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Skolim Edition">
-      <span class="palm-mark">🌴</span>
+      <span class="brand-palm-frame"><img class="brand-palms" src="https://www.sklepskolim.pl/userdata/public/gfx/228/IMG_6032.png" alt="Oryginalny motyw palm SKOLIM" referrerpolicy="no-referrer"></span>
       <span class="brand-word"><strong>SKOLIM</strong><small>JAKA TO MELODIA?</small></span>
     </a>
     <div class="top-actions">
@@ -48,7 +48,7 @@
           <div class="option-list">
             <label class="toggle-row"><span><strong>Bez powtarzania utworów</strong><small>Każda piosenka maksymalnie raz w jednej grze.</small></span><input id="no-repeat" type="checkbox" checked><i></i></label>
             <label class="toggle-row"><span><strong>Możliwość ponownego odsłuchania</strong><small>Powtórka nie zmienia etapu ani punktów.</small></span><input id="allow-replay" type="checkbox" checked><i></i></label>
-            <label class="toggle-row"><span><strong>Losowy moment rozpoczęcia</strong><small>Każda piosenka startuje z innego miejsca.</small></span><input id="random-start" type="checkbox"><i></i></label>
+            <label class="toggle-row"><span><strong>Losuj fragment ze środka utworu</strong><small>Start losowany między 45. a 100. sekundą. Każda runda w innym miejscu.</small></span><input id="random-start" type="checkbox" checked><i></i></label>
           </div>
           <button class="button button-primary button-large button-full" id="start-game-btn" type="button">ROZPOCZNIJ GRĘ <span>♥</span></button>
           <p class="fine-print">Wymagane połączenie z internetem. Filmy są odtwarzane przez oficjalny YouTube IFrame Player API.</p>
@@ -124,7 +124,7 @@
           <label class="field"><span>Tytuł utworu</span><input id="track-title" required placeholder="Np. Temperatura"></label>
           <label class="field"><span>Wykonawca</span><input id="track-artist" value="Skolim"></label>
           <label class="field field-wide"><span>Link YouTube lub Video ID</span><input id="track-youtube" placeholder="https://youtube.com/watch?v=..."></label>
-          <label class="field"><span>Początek fragmentu (sekundy)</span><input id="track-start" type="number" min="0" max="3600" value="0"></label>
+          <label class="field"><span>Ręczny punkt startu (gdy losowanie wyłączone)</span><input id="track-start" type="number" min="0" max="3600" value="0"></label>
           <label class="field"><span>Poziom trudności</span><select id="track-difficulty"><option value="easy">Łatwy</option><option value="medium" selected>Średni</option><option value="hard">Trudny</option></select></label>
         </div><div class="editor-actions"><button class="button button-primary" type="submit">Zapisz utwór</button><span id="editor-message" role="status"></span></div>
       </form><p class="modal-footnote">Zmiany zapisują się w tej przeglądarce. Wyeksportuj JSON, aby przenieść bazę na inne urządzenie.</p>
