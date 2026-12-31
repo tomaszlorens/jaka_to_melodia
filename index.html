@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#130711">
   <meta name="description" content="Imprezowa gra muzyczna. Rozpoznaj utwory Skolima po krótkich fragmentach.">
   <title>Jaka to melodia? · Skolim Edition</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=midtrack-20261231-2">
+  <script src="app.js?v=midtrack-20261231-2" defer></script>
 </head>
 <body>
   <div class="pink-glow glow-a"></div><div class="pink-glow glow-b"></div>
@@ -48,7 +48,7 @@
           <div class="option-list">
             <label class="toggle-row"><span><strong>Bez powtarzania utworów</strong><small>Każda piosenka maksymalnie raz w jednej grze.</small></span><input id="no-repeat" type="checkbox" checked><i></i></label>
             <label class="toggle-row"><span><strong>Możliwość ponownego odsłuchania</strong><small>Powtórka nie zmienia etapu ani punktów.</small></span><input id="allow-replay" type="checkbox" checked><i></i></label>
-            <label class="toggle-row"><span><strong>Losuj fragment ze środka utworu</strong><small>Start losowany między 45. a 100. sekundą. Każda runda w innym miejscu.</small></span><input id="random-start" type="checkbox" checked><i></i></label>
+            <div class="random-start-note"><strong>♥ LOSOWY FRAGMENT</strong><span>Każdy utwór startuje z innego miejsca między 45. a 100. sekundą.</span></div>
           </div>
           <button class="button button-primary button-large button-full" id="start-game-btn" type="button">ROZPOCZNIJ GRĘ <span>♥</span></button>
           <p class="fine-print">Wymagane połączenie z internetem. Filmy są odtwarzane przez oficjalny YouTube IFrame Player API.</p>
