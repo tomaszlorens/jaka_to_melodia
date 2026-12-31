@@ -24,7 +24,7 @@ Nie zaleca się uruchamiania przez `file://`, ponieważ YouTube IFrame Player AP
 - Fragment jest kontynuowany od poprzedniego punktu końcowego, a nie losowany na nowo.
 - Punktacja: 5, 4, 3, 2, 1, 1, 1.
 - Ponowne odtworzenie aktualnie odkrytej części nie obniża punktów.
-- Domyślnie losowy start w środkowej części utworu (45–100 sekunda); wyłączenie opcji korzysta z ręcznego punktu startowego zapisanego w katalogu.
+- Każda runda losuje nowy punkt startowy w przedziale 45–100 sekund. Odtwarzacz wymusza skok do tego punktu, zanim rozpocznie odliczanie fragmentu.
 - Dostępne tryby: klasyczny, drużynowy, kto pierwszy.
 - Katalog można edytować oraz importować/eksportować w JSON.
 
