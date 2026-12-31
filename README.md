@@ -30,7 +30,7 @@ Nie zaleca się uruchamiania przez `file://`, ponieważ YouTube IFrame Player AP
 
 ## Motyw graficzny
 
-W nagłówku wykorzystywana jest grafika palmowa z oficjalnego sklepu SKOLIM: [źródło grafiki](https://www.sklepskolim.pl/userdata/public/gfx/429/IMG_2229.jpg). Obraz jest ładowany z serwera sklepu, nie jest kopiowany do repozytorium.
+W nagłówku wykorzystywana jest grafika palmowa z oficjalnego sklepu SKOLIM: [źródło grafiki](https://www.sklepskolim.pl/environment/cache/images/500_500_productGfx_100/IMG_7005.jpg). Obraz jest ładowany z serwera sklepu, nie jest kopiowany do repozytorium.
 
 ## YouTube
 
