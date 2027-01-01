@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#130711">
   <meta name="description" content="Imprezowa gra muzyczna. Rozpoznaj utwory Skolima po krótkich fragmentach.">
   <title>Jaka to melodia? · Skolim Edition</title>
-  <link rel="stylesheet" href="styles.css?v=midtrack-20261231-2">
-  <script src="app.js?v=midtrack-20261231-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=artists-20270101-1">
+  <script src="app.js?v=artists-20270101-1" defer></script>
 </head>
 <body>
   <div class="pink-glow glow-a"></div><div class="pink-glow glow-b"></div>
@@ -34,6 +34,9 @@
       <div class="setup-grid">
         <section class="panel setup-main">
           <div class="panel-heading"><div><span class="kicker">01 / PRZYGOTOWANIE</span><h2>Ustaw rozgrywkę</h2></div><span class="pink-chip">LET'S PLAY</span></div>
+          <label class="field field-wide artist-picker"><span>Wybierz katalog muzyczny</span><select id="artist-select">
+              <option value="skolim" selected>Skolim</option><option value="ariana">Ariana Grande</option><option value="gaga">Lady Gaga</option><option value="alternating">Ariana Grande + Lady Gaga na zmianę</option>
+            </select><small>W miksie wykonawcy zmieniają się naprzemiennie w kolejnych rundach.</small></label>
           <div class="field-label">Wybierz tryb gry</div>
           <div class="mode-grid" id="mode-options">
             <button type="button" class="mode-card selected" data-mode="classic"><span class="mode-icon">♟</span><strong>Klasyczny</strong><small>Gracze odpowiadają po kolei</small></button>
@@ -123,6 +126,7 @@
         <div class="form-grid">
           <label class="field"><span>Tytuł utworu</span><input id="track-title" required placeholder="Np. Temperatura"></label>
           <label class="field"><span>Wykonawca</span><input id="track-artist" value="Skolim"></label>
+          <label class="field"><span>Dodaj do katalogu</span><select id="track-artist-key"><option value="skolim">Skolim</option><option value="ariana">Ariana Grande</option><option value="gaga">Lady Gaga</option></select></label>
           <label class="field field-wide"><span>Link YouTube lub Video ID</span><input id="track-youtube" placeholder="https://youtube.com/watch?v=..."></label>
           <label class="field"><span>Ręczny punkt startu (gdy losowanie wyłączone)</span><input id="track-start" type="number" min="0" max="3600" value="0"></label>
           <label class="field"><span>Poziom trudności</span><select id="track-difficulty"><option value="easy">Łatwy</option><option value="medium" selected>Średni</option><option value="hard">Trudny</option></select></label>
