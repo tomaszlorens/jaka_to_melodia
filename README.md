@@ -25,6 +25,7 @@ Nie zaleca się uruchamiania przez `file://`, ponieważ YouTube IFrame Player AP
 - Punktacja: 5, 4, 3, 2, 1, 1, 1.
 - Ponowne odtworzenie aktualnie odkrytej części nie obniża punktów.
 - Każda runda losuje nowy punkt startowy w przedziale 45–100 sekund. Odtwarzacz wymusza skok do tego punktu, zanim rozpocznie odliczanie fragmentu.
+- Katalogi do wyboru: Skolim, Ariana Grande, Lady Gaga oraz miks Ariana + Lady Gaga z naprzemienną kolejką wykonawców.
 - Dostępne tryby: klasyczny, drużynowy, kto pierwszy.
 - Katalog można edytować oraz importować/eksportować w JSON.
 
@@ -36,7 +37,7 @@ W nagłówku wykorzystywana jest grafika palmowa z oficjalnego sklepu SKOLIM: [�
 
 Aplikacja korzysta z oficjalnego YouTube IFrame Player API. Nie pobiera ani nie wyodrębnia plików audio. Niektóre filmy mogą mieć wyłączone osadzanie, ograniczenia regionalne lub inne ograniczenia; taki utwór jest pomijany. Zawartość obrazu w osadzonym playerze pozostaje pod kontrolą YouTube i właściciela materiału.
 
-Filmy w katalogu początkowym pochodzą z oficjalnego kanału SKOLIM Official. Tytuły i identyfikatory zostały sprawdzone przy przygotowaniu projektu.
+Katalog zawiera wybrane oficjalne teledyski z kanałów artystów: SKOLIM, Ariana Grande i Lady Gaga. Tytuły oraz identyfikatory YouTube zostały zweryfikowane podczas przygotowania katalogu.
 
 ## Dane i prywatność
 
